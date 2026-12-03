@@ -2,8 +2,8 @@ apiVersion: v1
 entries:
   find:
   - apiVersion: v2
-    created: "2026-12-03T13:01:19.85547012Z"
-    digest: dd72fc40418ab90b392abcab9f90192f5918e6ac293d511361d7a9c7ed844a70
+    created: "2026-12-03T14:00:40.629662492Z"
+    digest: 12253dab60f52fd6a1027652cd66c94ed6d31730656bd823442aca83478c3293
     name: find
     type: application
     urls:
@@ -33,4 +33,4 @@ entries:
     urls:
     - https://suitenumerique.github.io/find/find-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-03T13:01:19.854755222Z"
+generated: "2026-12-03T14:00:40.628326401Z"
