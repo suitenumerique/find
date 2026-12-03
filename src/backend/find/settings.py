@@ -217,6 +217,10 @@ class Base(Configuration):
         "default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"},
     }
 
+    DATA_UPLOAD_MAX_MEMORY_SIZE = values.PositiveIntegerValue(
+        default=2621440, environ_name="DATA_UPLOAD_MAX_MEMORY_SIZE", environ_prefix=None
+    )
+
     # OpenSearch settings
     OPENSEARCH_HOST = values.Value(
         default="opensearch", environ_name="OPENSEARCH_HOST", environ_prefix=None
