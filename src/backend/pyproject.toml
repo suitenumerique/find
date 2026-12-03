@@ -29,7 +29,7 @@ dependencies = [
   "django-lasuite[configuration]==1.0.0",
   "django-ninja==1.7.3",
   "django-redis==6.0.0",
-  "django==6.0.8",
+  "django==6.0.11",
   "dockerflow==2026.3.4",
   "menshen-client==0.3.0",
   "opensearch-py[async]==3.2.0",
