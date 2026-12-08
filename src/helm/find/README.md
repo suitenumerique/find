@@ -34,6 +34,9 @@
 | `ingressAdmin.tls.additional[].secretName` | Secret name for additional TLS config                |                        |
 | `ingressAdmin.tls.additional[].hosts[]`    | Hosts for additional TLS config                      |                        |
 
+### Environment ConfigMaps and Secrets
+
+
 ### backend
 
 | Name                                                  | Description                                                                        | Value                                           |
@@ -84,3 +87,56 @@
 | `backend.createsuperuser.enabled`                     | Whether to enable the create superuser command                                     | `false`                                         |
 | `backend.createsuperuser.command`                     | Command to run to create superuser                                                 | `["python","manage.py","createsuperuser"]`      |
 | `backend.createsuperuser.restartPolicy`               | Restart policy for the createsuperuser job                                         | `Never`                                         |
+
+## Extra Documentation
+
+### Environment ConfigMaps and Secrets
+
+Named groups of environment variables the backend and its jobs read through
+`envFrom`, instead of every value being written in the deployment itself.
+Each entry of `envConfigMaps` or `envSecrets` is created by the chart from
+`data` / `stringData` under the name `<fullname>-env-<entry>` (the chart
+fullname, which `fullnameOverride` replaces, truncated when long so the entry
+name always shows; entry names take lower-case alphanumeric characters, '-'
+and '.', 57 characters or fewer), or, when `existingConfigMap` /
+`existingSecret` names a Kubernetes resource that exists already (managed
+outside the release, or one made by hand), is read as it is and nothing is
+created for it. `components` picks who consumes an entry, among `backend`, or
+`["*"]` for all of them; the migrate and createsuperuser jobs take what
+targets the backend. A ConfigMap entry without it reaches them all; a Secret
+entry must list it, so a forgotten list cannot spread a secret to a future
+component.
+
+```yaml
+envConfigMaps:
+  config:
+    data:
+      DJANGO_SETTINGS_MODULE: "find.settings"
+      DB_HOST: "dev-backend-postgres"
+envSecrets:
+  # values kept in a Secret managed outside the release: the chart creates
+  # nothing and only points the pods at it
+  app:
+    existingSecret: find-app-secret
+    components: ["backend"]
+  db:
+    components: ["backend"]
+    stringData:
+      DB_PASSWORD: "change-me"
+```
+
+The backend above reads `config`, `app` and `db` at once. When two entries
+share a key the last `envFrom` reference wins (ConfigMaps first, then
+Secrets, each by entry name) and `envVars` still wins over all of them.
+
+Changing the `data` / `stringData` of a chart-created entry rolls the
+backend pods that consume it, through a `checksum/environment` annotation on
+their pod template (`envFrom` is only read when a container starts). The
+migrate and createsuperuser job pods need no such annotation: one already
+running keeps the values it started with, and the next run reads the updated
+object. The content of an `existingConfigMap` / `existingSecret` is invisible
+to the release: changing it does not restart anything, restart the pods
+yourself.
+
+See the commented example of each key in `values.yaml`, section *Environment
+ConfigMaps and Secrets*.
