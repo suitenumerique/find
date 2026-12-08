@@ -16,6 +16,9 @@ spec:
   template:
     metadata:
       annotations:
+        {{- with (include "find.envConfig.checksum" (dict "root" $ "components" (list "backend"))) }}
+        checksum/environment: {{ . }}
+        {{- end }}
         {{- with .Values.backend.podAnnotations }}
         {{- toYaml . | nindent 8 }}
         {{- end }}
@@ -46,6 +49,11 @@ spec:
             {{- if $envVars}}
             {{- $envVars | indent 12 }}
             {{- end }}
+          {{- $envFrom := include "find.envConfig.envFrom" (dict "root" . "components" (list "backend")) }}
+          {{- if $envFrom }}
+          envFrom:
+            {{- $envFrom | nindent 12 }}
+          {{- end }}
           {{- with .Values.backend.securityContext }}
           securityContext:
             {{- toYaml . | nindent 12 }}

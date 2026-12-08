@@ -72,6 +72,66 @@ ingressAdmin:
     additional: []
 
 
+## @section Environment ConfigMaps and Secrets
+##
+## Named groups of environment variables that the backend and its jobs read
+## through `envFrom`, instead of every value being written in the deployment
+## itself. Each entry is either created by the chart, from `data` for a
+## ConfigMap, `stringData` (or `data`, base64-encoded) for a Secret, under the
+## name `<fullname>-env-<entry>` (the chart fullname, which `fullnameOverride`
+## replaces; it is truncated when long so the entry name always shows, and
+## entry names take lower-case alphanumeric characters, '-' and '.', 57
+## characters or fewer), or, when `existingConfigMap` / `existingSecret` names
+## a Kubernetes resource that exists already (managed outside the release, or
+## one made by hand), read as it is and nothing is created for it.
+##
+## `components` picks who consumes the entry, among `backend`, or `["*"]` for
+## all of them; the migrate and createsuperuser jobs take what targets the
+## backend. A ConfigMap entry without it reaches them all; a Secret entry must
+## list it, so a forgotten list cannot spread a secret to a future component.
+##
+## The keys of an entry become environment variables as they are, so an entry
+## can replace the whole `envVars` of the backend: keep `DJANGO_SECRET_KEY` in
+## a Secret entry, `DJANGO_SETTINGS_MODULE` in the ConfigMap one, and so on.
+## Every entry that reaches a workload joins its `envFrom`, so several
+## ConfigMaps and Secrets can feed the same pod; when two share a key the last
+## reference wins (ConfigMaps first, then Secrets, each by entry name) and
+## variables set inline by `envVars` still win over these, as everywhere else
+## in the chart.
+##
+## @skip envConfigMaps Environment ConfigMaps, by name: `existingConfigMap` to read one that exists, `components` to choose who reads it, `data` for the chart to create one
+envConfigMaps: {}
+  # # the non-secret settings of the backend, instead of its envVars
+  # config:
+  #   existingConfigMap: ""
+  #   annotations: {}
+  #   data:
+  #     DJANGO_SETTINGS_MODULE: "find.settings"
+  #     DJANGO_CONFIGURATION: "Production"
+  #     DB_HOST: "dev-backend-postgres"
+  #     DB_PORT: "5432"
+
+## @skip envSecrets Environment Secrets, by name: `existingSecret` to read one that exists, `components` to choose who reads it, `stringData` (or base64 `data`) for the chart to create one
+envSecrets: {}
+  # # what the backend needs kept secret: name an existingSecret to read a
+  # # Secret the cluster holds already, or let the chart create one
+  # app:
+  #   existingSecret: ""
+  #   annotations: {}
+  #   components:
+  #     - backend
+  #   stringData:
+  #     DJANGO_SECRET_KEY: "change-me"
+  # # the database credentials, in their own Secret
+  # db:
+  #   existingSecret: ""
+  #   components:
+  #     - backend
+  #   stringData:
+  #     DB_NAME: "find"
+  #     DB_USER: "find"
+  #     DB_PASSWORD: "change-me"
+
 ## @section backend
 
 backend:

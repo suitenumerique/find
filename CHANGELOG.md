@@ -8,6 +8,10 @@ and this project adheres to
 
 ## Unreleased
 
+## Added
+
+- ✨(helm) read env from created or existing secrets and configmaps
+
 ## Changed
 
 - 👷(ci) use the shared workflows of suitenumerique/ci
