@@ -26,7 +26,7 @@ readme = "README.md"
 requires-python = "~=3.14.0"
 dependencies = [
   "django-configurations==2.5.1",
-  "django-lasuite[configuration]==1.0.0",
+  "django-lasuite[configuration]==1.3.0",
   "django-ninja==1.7.3",
   "django-redis==6.0.0",
   "django==6.0.11",
