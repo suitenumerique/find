@@ -65,7 +65,7 @@ dev = [
   "pytest-rerunfailures==15.0.0",
   "pytest-xdist==3.8.0",
   "pytest==9.0.3",
-  "ruff==0.15.12",
+  "ruff==0.17.8",
 ]
 
 [tool.setuptools]
