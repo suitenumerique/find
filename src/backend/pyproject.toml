@@ -34,7 +34,7 @@ dependencies = [
   "menshen-client==0.3.0",
   "opensearch-py[async]==3.2.0",
   "psycopg[binary]==3.3.3",
-  "py3langid==0.3.0",
+  "py3langid==0.4.0",
   "pydantic==2.13.4",
   "redis==6.4.0",
   "sentry-sdk==2.58.0",
