@@ -308,14 +308,14 @@ wheels = [
 
 [[package]]
 name = "django-lasuite"
-version = "1.0.0"
+version = "1.3.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "django" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/0f/cc/35335b826b039c43da68a0e624e154f60c3ac6c83f01f9b4ad6ce91faf03/django_lasuite-1.0.0.tar.gz", hash = "sha256:8921aaba5a78f1f9728cee2cc4596755478108f17146d4a2fccb393c043a05a3", size = 45815, upload-time = "2026-10-30T14:57:31.764Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/26/86/cc4563f8552cfd7c9e8e6e5e3134cf8e5a8be7c7ba5027c6dd9ebb7b77ce/django_lasuite-1.3.0.tar.gz", hash = "sha256:7927de4575338258ffd640f3153b301c66593c79cc6af3d221c93ce684ca99b0", size = 72264, upload-time = "2026-12-11T11:48:07.844Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/a4/6f/d1df3f2881cda711e569b8e685ad3a846ca9c71226340597cee1c09beae0/django_lasuite-1.0.0-py3-none-any.whl", hash = "sha256:23d589be9496b1f484772b49f3c4c4a81e70affd537e3c50abf15303c84d7cb0", size = 68529, upload-time = "2026-10-30T14:57:30.416Z" },
+    { url = "https://files.pythonhosted.org/packages/2f/4a/2d63c07998897b97b304012ef2e35a92d072763a63b89357b43ee32fef3e/django_lasuite-1.3.0-py3-none-any.whl", hash = "sha256:5894fe68ea2e81e8f1d81aa02dffd9fe186de548f9bcb2d42595bcd10d4bb220", size = 105593, upload-time = "2026-12-11T11:48:06.629Z" },
 ]
 
 [package.optional-dependencies]
@@ -455,7 +455,7 @@ requires-dist = [
     { name = "django", specifier = "==6.0.11" },
     { name = "django-configurations", specifier = "==2.5.1" },
     { name = "django-extensions", marker = "extra == 'dev'", specifier = "==4.1" },
-    { name = "django-lasuite", extras = ["configuration"], specifier = "==1.0.0" },
+    { name = "django-lasuite", extras = ["configuration"], specifier = "==1.3.0" },
     { name = "django-ninja", specifier = "==1.7.3" },
     { name = "django-redis", specifier = "==6.0.0" },
     { name = "dockerflow", specifier = "==2026.3.4" },
