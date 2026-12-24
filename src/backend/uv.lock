@@ -481,7 +481,7 @@ requires-dist = [
     { name = "redis", specifier = "==6.4.0" },
     { name = "ruff", marker = "extra == 'dev'", specifier = "==0.15.12" },
     { name = "sentry-sdk", specifier = "==2.58.0" },
-    { name = "servestatic", extras = ["brotli", "minify"], specifier = "==4.4.0" },
+    { name = "servestatic", extras = ["brotli", "minify"], specifier = "==4.5.1" },
     { name = "uvicorn", specifier = "==0.54.0" },
 ]
 provides-extras = ["dev"]
@@ -1379,14 +1379,14 @@ wheels = [
 
 [[package]]
 name = "servestatic"
-version = "4.4.0"
+version = "4.5.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "asgiref" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/fa/44/c9d97449772bcb22f5dcb06eca5f2edd70882fdbaba433c4159cb722e16b/servestatic-4.4.0.tar.gz", hash = "sha256:1888da43de2d5e46960404b0ff718992053b45ee875763c2a905809d7d0b4380", size = 36523, upload-time = "2026-10-02T23:45:58.091Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/47/c0/7971832ca38064dd9e318d577f5048d884c94fbbb81128e900db1b55d4be/servestatic-4.5.1.tar.gz", hash = "sha256:24d33c2d36d9feb0e19c9afa7d80354a5530f110e29ab402248eb5de9053eb8e", size = 39874, upload-time = "2026-12-02T06:00:37.429Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/7d/45/bf0422b5790712076260455006b39847978714a7930decfda95de26602b1/servestatic-4.4.0-py3-none-any.whl", hash = "sha256:78add8a928ce21c821746ab6c53df026fbcc7a105789ae2f4511241f5e7413ee", size = 43736, upload-time = "2026-10-02T23:45:56.691Z" },
+    { url = "https://files.pythonhosted.org/packages/dd/27/f0c7d396d21f765aa84da764bace01bcfc00aa4c1b0c95cf1bf7bcd91cd3/servestatic-4.5.1-py3-none-any.whl", hash = "sha256:16addfe342bd6183b1bfc1dd73621aa56318de0efca21621cc16fe2a61d52303", size = 46977, upload-time = "2026-12-02T06:00:36.386Z" },
 ]
 
 [package.optional-dependencies]
