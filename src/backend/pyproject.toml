@@ -31,7 +31,7 @@ dependencies = [
   "django-redis==6.0.0",
   "django==6.0.11",
   "dockerflow==2026.3.4",
-  "menshen-client==0.3.0",
+  "menshen-client==0.5.0",
   "opensearch-py[async]==3.2.0",
   "psycopg[binary]==3.3.3",
   "py3langid==0.3.0",
