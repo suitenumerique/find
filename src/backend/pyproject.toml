@@ -55,7 +55,7 @@ dev = [
   "faker==40.15.0",
   "httpx2-pytest==2.0.0",
   "ipdb==0.13.13",
-  "ipython==9.13.0",
+  "ipython==9.19.1",
   "pyfakefs==6.2.0",
   "pylint-django==2.7.0",
   "pylint==4.1.3",
